@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "Itinerary API – Plan AI",
+    "_postman_id": "9b1a8c4e-2200-4f0d-9a5d-planai-collection",
+    "description": "Integration tests for the planning-task endpoints in planAIController.js. Run with: `yarn test:integration` (newman) or import into Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health – root returns 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('body contains hello world', () => {",
+              "  pm.expect(pm.response.text()).to.include('Hello, world!');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth – login (saves token to env)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\",\n  \"role\": \"{{userRole}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('login status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('login returns a token', () => pm.expect(body.token).to.be.a('string'));",
+              "pm.environment.set('authToken', body.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans – 401 without token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trips/planning-tasks/running/count",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trips", "planning-tasks", "running", "count"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('rejects unauthenticated request with 401', () => pm.response.to.have.status(401));",
+              "const body = pm.response.json();",
+              "pm.test('returns auth error message', () => {",
+              "  pm.expect(body.message.toLowerCase()).to.include('token');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans – running count (auth)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trips/planning-tasks/running/count",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trips", "planning-tasks", "running", "count"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('runningCount is a non-negative integer', () => {",
+              "  pm.expect(body.runningCount).to.be.a('number');",
+              "  pm.expect(body.runningCount).to.be.at.least(0);",
+              "});",
+              "pm.test('activeStates contains the planning lifecycle states', () => {",
+              "  pm.expect(body.activeStates).to.include.members(['generating', 'userInputValidation', 'draft']);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans – terminate rejects invalid taskId",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trips/planning-tasks/not-an-id/terminate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trips", "planning-tasks", "not-an-id", "terminate"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('message says invalid taskId', () => {",
+              "  pm.expect(pm.response.json().message).to.include('Invalid taskId');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans – status for unknown 24-hex id",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trips/planning-tasks/000000000000000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trips", "planning-tasks", "000000000000000000000000"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('reports task as not found / failed (status 5)', () => {",
+              "  pm.expect(body.status).to.eql(5);",
+              "});",
+              "pm.test('budget is present', () => pm.expect(body.budget).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans – create rejects body missing dates",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"landingAirport\": \"Queenstown\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trips/planning-tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trips", "planning-tasks"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('error message mentions required time fields', () => {",
+              "  pm.expect(pm.response.json().message.toLowerCase()).to.match(/landingtime|starttime|endtime/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

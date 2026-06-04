@@ -1,0 +1,197 @@
+.invitation-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Above sticky header (9999) so the bar cannot cover the modal; below Guide Review (12000) */
+  padding: 28px 24px 32px;
+  z-index: 10050;
+}
+
+.invitation-modal {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+.invitation-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.invitation-modal__header h5 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.invitation-modal__close {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.invitation-modal__close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.invitation-modal__close i {
+  font-size: 1.2rem;
+}
+
+.invitation-modal__task-id {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 999px;
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Tighter than generic sibling gap: title → Task ID → fieldset */
+.invitation-modal > .invitation-modal__header + .invitation-modal__task-id {
+  margin-top: 2px;
+}
+
+.invitation-modal > .invitation-modal__task-id + fieldset {
+  margin-top: 8px;
+}
+
+/* radio area */
+.invitation-modal fieldset {
+  margin-bottom: 16px;
+  margin-top: 0;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #f8fafc;
+}
+
+.invitation-modal .form-check {
+  margin-bottom: 12px;
+}
+
+.invitation-modal .form-check:last-child {
+  margin-bottom: 0;
+}
+
+.invitation-modal .form-check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.invitation-modal .form-check-input {
+  margin-top: 0;
+  cursor: pointer;
+}
+
+/* guide list wrapper feeling */
+.invitation-modal > * + * {
+  margin-top: 12px;
+}
+
+/* label */
+.invitation-modal label[for="inviteNote"] {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* textarea */
+.invitation-modal textarea,
+.invitation-modal .form-control {
+  border-radius: 18px !important;
+  border: 1px solid #dbe3ea !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  color: #475569;
+  resize: vertical;
+}
+
+.invitation-modal textarea:focus,
+.invitation-modal .form-control:focus {
+  border-color: #bfd3e6 !important;
+  box-shadow: none !important;
+}
+
+/* error */
+.invitation-modal__error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* actions */
+.invitation-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.invitation-modal__cancel-btn {
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.invitation-modal__cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+/* confirm button compatibility with your existing primary__btn */
+.invitation-modal__actions .primary__btn {
+  border: none !important;
+  border-radius: 999px !important;
+  background: #1d9bf0 !important;
+  color: #ffffff !important;
+  padding: 10px 18px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  transition: 0.2s ease !important;
+}
+
+.invitation-modal__actions .primary__btn:hover,
+.invitation-modal__actions .primary__btn:focus,
+.invitation-modal__actions .primary__btn:active {
+  background: #0c85d0 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}

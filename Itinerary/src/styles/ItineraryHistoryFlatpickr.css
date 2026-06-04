@@ -1,0 +1,40 @@
+/**
+ * Flatpickr overrides for Itinerary History only.
+ * All selectors are rooted under .itinerary-history-page so Home / planner are unaffected.
+ */
+
+.itinerary-history-page .itinerary-history-date-field .flatpickr-wrapper {
+  width: 100%;
+  min-width: 0;
+  display: block;
+}
+
+.itinerary-history-page .itinerary-history-date-field .flatpickr-wrapper .form-control,
+.itinerary-history-page .itinerary-history-date-field .flatpickr-wrapper input.flatpickr-input {
+  width: 100%;
+  max-width: none;
+}
+
+.itinerary-history-page .flatpickr-input[readonly] {
+  background: #ffffff !important;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .itinerary-history-page .itinerary-history-date-field {
+    position: relative;
+  }
+
+  .itinerary-history-page .itinerary-history-date-field .flatpickr-wrapper {
+    position: static !important;
+  }
+
+  .itinerary-history-page .itinerary-history-date-field .flatpickr-calendar.open {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(300px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box;
+  }
+}

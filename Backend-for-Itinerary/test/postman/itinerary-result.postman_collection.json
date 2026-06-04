@@ -1,0 +1,918 @@
+{
+	"info": {
+		"_postman_id": "a3f7c2d1-8b4e-4f09-9c6a-1d2e3f4a5b6c",
+		"name": "Itinerary Result Display API",
+		"description": "Integration tests for the itinerary result display page: trip history list, planning-task status polling, favourite toggle, and task termination. Import alongside local.postman_environment.json.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Setup - 01 Register tourist",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var ts = Date.now();",
+							"pm.environment.set('resultEmail', 'result_' + ts + '@test.com');",
+							"pm.environment.set('resultPassword', 'Password123');",
+							"pm.environment.set('resultUsername', 'result_' + ts);"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('register returns 201', function() { pm.response.to.have.status(201); });",
+							"pm.test('success message present', function() {",
+							"  pm.expect(pm.response.json().message).to.include('registered successfully');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"{{resultUsername}}\",\n  \"email\": \"{{resultEmail}}\",\n  \"password\": \"{{resultPassword}}\",\n  \"role\": \"tourist\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/auth/register",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "auth", "register"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Setup - 02 Login (saves resultToken)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('login returns 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('login returns a JWT token', function() {",
+							"  pm.expect(body.token).to.be.a('string').and.to.have.lengthOf.at.least(10);",
+							"});",
+							"pm.test('login returns tourist role', function() {",
+							"  pm.expect(body.role).to.eql('tourist');",
+							"});",
+							"pm.environment.set('resultToken', body.token);",
+							"pm.environment.set('resultUserId', body.id);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"{{resultEmail}}\",\n  \"password\": \"{{resultPassword}}\",\n  \"role\": \"tourist\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/auth/login",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "auth", "login"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trip History - 01 No token returns 401",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 401', function() { pm.response.to.have.status(401); });",
+							"pm.test('error mentions token', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('token');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trip History - 02 New tourist has empty history",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('response contains items array', function() {",
+							"  pm.expect(body.items).to.be.an('array');",
+							"});",
+							"pm.test('new tourist has no trips', function() {",
+							"  pm.expect(body.items).to.have.lengthOf(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task - 01 Missing dates returns 400",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 400', function() { pm.response.to.have.status(400); });",
+							"pm.test('error message mentions required time fields', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.match(/landingtime|starttime|endtime/);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" },
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"landingAirport\": \"Auckland\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task - 02 End before start returns 400",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 400', function() { pm.response.to.have.status(400); });",
+							"pm.test('error message mentions endTime', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('endtime');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" },
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"landingAirport\": \"Auckland\",\n  \"landingTime\": \"2026-07-10\",\n  \"endTime\": \"2026-07-05\",\n  \"budget\": 3000,\n  \"travellers\": 2,\n  \"travelMode\": \"car\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task - 03 No token returns 401",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 401', function() { pm.response.to.have.status(401); });",
+							"pm.test('error mentions token', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('token');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"landingAirport\": \"Auckland\",\n  \"landingTime\": \"2026-07-10\",\n  \"endTime\": \"2026-07-15\",\n  \"budget\": 3000,\n  \"travellers\": 2\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task - 04 Valid request returns 202 with taskId",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 202', function() { pm.response.to.have.status(202); });",
+							"var body = pm.response.json();",
+							"pm.test('response contains 24-char taskId', function() {",
+							"  pm.expect(body.taskId).to.be.a('string').and.to.have.lengthOf(24);",
+							"});",
+							"pm.test('initial status is 0', function() {",
+							"  pm.expect(body.status).to.eql(0);",
+							"});",
+							"pm.test('traceId is present', function() {",
+							"  pm.expect(body.traceId).to.be.a('string').and.to.have.lengthOf.at.least(10);",
+							"});",
+							"pm.test('createdAt is a valid date string', function() {",
+							"  pm.expect(new Date(body.createdAt).toString()).to.not.eql('Invalid Date');",
+							"});",
+							"pm.environment.set('taskId', body.taskId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" },
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"landingAirport\": \"Auckland\",\n  \"landingTime\": \"2026-07-10\",\n  \"endTime\": \"2026-07-15\",\n  \"budget\": 3000,\n  \"travellers\": 2,\n  \"travelMode\": \"car\",\n  \"activity\": \"hiking and sightseeing\",\n  \"isNeedGuide\": 0,\n  \"remark\": \"We prefer outdoor activities\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task - 05 Budget 1-5 scale (legacy encoding) accepted",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var code = pm.response.code;",
+							"pm.test('status is 202 or 503 (concurrent limit)', function() {",
+							"  pm.expect(code).to.be.oneOf([202, 503]);",
+							"});",
+							"if (code === 202) {",
+							"  var body = pm.response.json();",
+							"  pm.test('returns a 24-char taskId', function() {",
+							"    pm.expect(body.taskId).to.be.a('string').and.to.have.lengthOf(24);",
+							"  });",
+							"  pm.environment.set('taskIdLegacyBudget', body.taskId);",
+							"} else {",
+							"  console.log('503: concurrent task limit hit - legacy budget encoding verified at request level');",
+							"  pm.environment.set('taskIdLegacyBudget', '');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" },
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"landingAirport\": \"Queenstown\",\n  \"landingTime\": \"2026-08-01\",\n  \"endTime\": \"2026-08-05\",\n  \"budget\": 3,\n  \"travellers\": 1,\n  \"travelMode\": \"public transport\",\n  \"isNeedGuide\": 1\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Task Status - 01 No token returns 401",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 401', function() { pm.response.to.have.status(401); });",
+							"pm.test('error mentions token', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('token');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/{{taskId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "{{taskId}}"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Task Status - 02 Non-hex taskId returns status 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('HTTP status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('API status is 5 (not found)', function() {",
+							"  pm.expect(body.status).to.eql(5);",
+							"});",
+							"pm.test('budget is a number', function() {",
+							"  pm.expect(body.budget).to.be.a('number');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/not-a-valid-id",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "not-a-valid-id"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Task Status - 03 Unknown ObjectId returns status 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('HTTP status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('API status is 5', function() {",
+							"  pm.expect(body.status).to.eql(5);",
+							"});",
+							"pm.test('budget is a number', function() {",
+							"  pm.expect(body.budget).to.be.a('number');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/000000000000000000000000",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "000000000000000000000000"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Task Status - 04 Newly created task returns valid pipeline status",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('HTTP status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('taskId matches the created task', function() {",
+							"  pm.expect(body.taskId).to.eql(pm.environment.get('taskId'));",
+							"});",
+							"pm.test('status is a valid pipeline code 0-5', function() {",
+							"  pm.expect(body.status).to.be.oneOf([0, 1, 2, 3, 4, 5]);",
+							"});",
+							"pm.test('budget is a positive number', function() {",
+							"  pm.expect(body.budget).to.be.a('number').and.to.be.above(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/{{taskId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "{{taskId}}"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Task Status - 05 Completed task (status 4) result shape",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('HTTP status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"var completed = body.status === 4;",
+							"if (!completed) {",
+							"  console.log('Task not completed yet (status=' + body.status + ') - re-run after pipeline finishes');",
+							"}",
+							"pm.test('status 4 message is success (skipped if not done)', function() {",
+							"  if (!completed) { return; }",
+							"  pm.expect(body.message).to.eql('success');",
+							"});",
+							"pm.test('result is a non-empty array of day objects (skipped if not done)', function() {",
+							"  if (!completed) { return; }",
+							"  pm.expect(body.result).to.be.an('array').and.to.have.lengthOf.at.least(1);",
+							"  var day = body.result[0];",
+							"  pm.expect(day).to.have.property('date');",
+							"  pm.expect(day).to.have.property('events');",
+							"  pm.expect(day.events).to.be.an('array');",
+							"});",
+							"pm.test('first event has valid type and times (skipped if not done)', function() {",
+							"  if (!completed || !body.result[0].events[0]) { return; }",
+							"  var evt = body.result[0].events[0];",
+							"  pm.expect(evt.sortId).to.be.a('number');",
+							"  pm.expect(evt.type).to.be.oneOf(['transportation', 'meal', 'accommodation', 'activity', 'business']);",
+							"  pm.expect(evt.title).to.be.a('string');",
+							"});",
+							"pm.test('workingHours is 0 when isNeedGuide is 0 (skipped if not done)', function() {",
+							"  if (!completed) { return; }",
+							"  pm.expect(body.workingHours).to.eql(0);",
+							"});",
+							"pm.test('salary is 0 when isNeedGuide is 0 (skipped if not done)', function() {",
+							"  if (!completed) { return; }",
+							"  pm.expect(body.salary).to.eql(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/{{taskId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "{{taskId}}"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trip History - 03 History is non-empty with correct shape",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('items is an array', function() { pm.expect(body.items).to.be.an('array'); });",
+							"pm.test('history has at least one trip', function() {",
+							"  pm.expect(body.items.length).to.be.at.least(1);",
+							"});",
+							"var trip = body.items[0];",
+							"pm.test('trip has 24-char taskId', function() {",
+							"  pm.expect(trip.taskId).to.be.a('string').and.to.have.lengthOf(24);",
+							"});",
+							"pm.test('trip has startTime', function() { pm.expect(trip.startTime).to.be.a('string'); });",
+							"pm.test('trip has endTime', function() { pm.expect(trip.endTime).to.be.a('string'); });",
+							"pm.test('trip has isFavorite boolean', function() { pm.expect(trip.isFavorite).to.be.a('boolean'); });",
+							"pm.test('trip has state string', function() { pm.expect(trip.state).to.be.a('string'); });",
+							"pm.test('trip has region string', function() { pm.expect(trip.region).to.be.a('string'); });",
+							"pm.test('trip has travelers number', function() { pm.expect(trip.travelers).to.be.a('number'); });",
+							"pm.environment.set('tripId', trip.taskId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trip History - 04 Trips sorted newest first",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var items = pm.response.json().items;",
+							"if (items.length >= 2) {",
+							"  pm.test('first taskId >= last taskId (MongoDB ObjectId time-ordering)', function() {",
+							"    pm.expect(items[0].taskId >= items[items.length - 1].taskId).to.be.true;",
+							"  });",
+							"} else {",
+							"  console.log('Fewer than 2 trips - sort order check skipped');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Favourite - 01 No token returns 401",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 401', function() { pm.response.to.have.status(401); });",
+							"pm.test('error mentions token', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('token');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/{{tripId}}/favourite",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "{{tripId}}", "favourite"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Favourite - 02 Toggle on returns isFavourited true",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('isFavourited field is present', function() {",
+							"  pm.expect(body).to.have.property('isFavourited');",
+							"});",
+							"pm.test('isFavourited is true after first toggle', function() {",
+							"  pm.expect(body.isFavourited).to.be.true;",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/{{tripId}}/favourite",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "{{tripId}}", "favourite"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Favourite - 03 Toggle again returns isFavourited false",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"pm.test('isFavourited is false after second toggle', function() {",
+							"  pm.expect(pm.response.json().isFavourited).to.be.false;",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/{{tripId}}/favourite",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "{{tripId}}", "favourite"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Favourite - 04 Unknown tripId returns 404",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 404', function() { pm.response.to.have.status(404); });",
+							"pm.test('error mentions not found', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('not found');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/000000000000000000000000/favourite",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "000000000000000000000000", "favourite"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Terminate - 01 Invalid taskId format returns 400",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 400', function() { pm.response.to.have.status(400); });",
+							"pm.test('message says Invalid taskId', function() {",
+							"  pm.expect(pm.response.json().message).to.include('Invalid taskId');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/bad-id/terminate",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "bad-id", "terminate"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Terminate - 02 Unknown ObjectId returns 404",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 404', function() { pm.response.to.have.status(404); });",
+							"pm.test('message mentions not found', function() {",
+							"  pm.expect(pm.response.json().message.toLowerCase()).to.include('not found');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/000000000000000000000000/terminate",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "000000000000000000000000", "terminate"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Terminate - 03 Terminate the first task",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('taskId matches', function() {",
+							"  pm.expect(body.taskId).to.eql(pm.environment.get('taskId'));",
+							"});",
+							"pm.test('terminated field is present', function() {",
+							"  pm.expect(body).to.have.property('terminated');",
+							"});",
+							"pm.test('message is a string', function() {",
+							"  pm.expect(body.message).to.be.a('string');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/{{taskId}}/terminate",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "{{taskId}}", "terminate"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Terminate - 04 Re-terminate is idempotent (terminated false)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('terminated is false (no-op)', function() {",
+							"  pm.expect(body.terminated).to.be.false;",
+							"});",
+							"pm.test('message is a string', function() {",
+							"  pm.expect(body.message).to.be.a('string');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/{{taskId}}/terminate",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "{{taskId}}", "terminate"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Terminate - 05 Terminated task status returns API status 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('HTTP status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('API status is 5 after termination', function() {",
+							"  pm.expect(body.status).to.eql(5);",
+							"});",
+							"pm.test('message is a string', function() {",
+							"  pm.expect(body.message).to.be.a('string');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/{{taskId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "{{taskId}}"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Running Count - Returns non-negative integer with activeStates",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('status is 200', function() { pm.response.to.have.status(200); });",
+							"var body = pm.response.json();",
+							"pm.test('runningCount is a non-negative integer', function() {",
+							"  pm.expect(body.runningCount).to.be.a('number').and.to.be.at.least(0);",
+							"});",
+							"pm.test('activeStates includes the three in-progress states', function() {",
+							"  pm.expect(body.activeStates).to.include.members(['generating', 'userInputValidation', 'draft']);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Authorization", "value": "Bearer {{resultToken}}" }
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/trips/planning-tasks/running/count",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "trips", "planning-tasks", "running", "count"]
+				}
+			},
+			"response": []
+		}
+	]
+}

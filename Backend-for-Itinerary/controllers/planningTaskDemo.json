@@ -1,0 +1,157 @@
+{
+  "taskId": "tsk_20260410_0001",
+  "budget": 15000,
+  "workingHours": 0,
+  "salary": 0,
+  "status": 2,
+  "message": "success",
+  "result": [
+    {
+      "date": "2026-04-10",
+      "events": [
+        {
+          "sortId": 1,
+          "preparation": "Bring your bank card and sunscreen.",
+          "startTime": "10:00 AM",
+          "endTime": "12:00 PM",
+          "title": "抵达基督城",
+          "type": "transportation",
+          "origin": "基督城机场",
+          "destination": "基督城机场或市中心",
+          "description": "抵达基督城机场，办理入境手续。"
+        },
+        {
+          "sortId": 2,
+          "startTime": "12:00 PM",
+          "endTime": "1:30 PM",
+          "title": "机场换乘及午餐",
+          "type": "meal",
+          "recommendedDishes": ["pasta", "pizza"],
+          "place": "基督城机场或市中心",
+          "description": "乘坐公交车（如Metro Bus）或机场班车前往市中心酒店。在附近简单午餐。"
+        },
+        {
+          "sortId": 3,
+          "startTime": "2:00 PM",
+          "endTime": "3:00 PM",
+          "title": "酒店入住与休整",
+          "type": "accommodation",
+          "place": "基督城市中心青旅/酒店",
+          "description": "入住预定的住宿，稍作休息。"
+        },
+        {
+          "sortId": 4,
+          "startTime": "3:00 PM",
+          "endTime": "5:30 PM",
+          "title": "基督城市区游览",
+          "type": "activity",
+          "events": [
+            {
+              "sortId": 4.1,
+              "title": "Take a photo and post it as a status update.",
+              "description": "",
+              "imageUrl": "www.baidu.com",
+              "type": "photo"
+            },
+            {
+              "sortId": 4.2,
+              "title": "Christchurch Adventure Park",
+              "description": "The longest high-altitude zip line in New Zealand/, mountain bike speed descent/, hiking + cable car descent/, with a panoramic view of the entire city and Littleton Harbour. This is extremely suitable for those who enjoy the outdoors and thrills.",
+              "imageUrl": "www.baidu.com",
+              "type": "activity"
+            }
+          ],
+          "place": "基督城植物园、坎特伯雷博物馆",
+          "description": "漫步植物园，参观免费开放的坎特伯雷博物馆，感受基督城风情。"
+        },
+        {
+          "sortId": 5,
+          "startTime": "6:00 PM",
+          "endTime": "7:30 PM",
+          "title": "晚餐",
+          "type": "meal",
+          "place": "Riverside Market",
+          "description": "在市场内选择多样的餐饮，体验当地生活。"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-11",
+      "events": [
+        {
+          "sortId": 1,
+          "preparation": "Bring your passport,bank card and sunscreen.",
+          "startTime": "10:00 AM",
+          "endTime": "11:00 PM",
+          "title": "抵达基督城",
+          "type": "transportation",
+          "origin": "Home",
+          "destination": "基督城机场",
+          "description": "抵达基督城机场，准备办理入境手续。"
+        },
+        {
+          "sortId": 2,
+          "startTime": "11:00 AM",
+          "endTime": "12:00 PM",
+          "title": "办理入境手续",
+          "type": "business",
+          "place": "基督城机场",
+          "description": "办理入境手续。"
+        },
+        {
+          "sortId": 3,
+          "startTime": "12:00 PM",
+          "endTime": "1:30 PM",
+          "title": "机场换乘及午餐",
+          "type": "meal",
+          "recommendedDishes": ["Pasta", "Pizza"],
+          "place": "基督城机场或市中心",
+          "description": "乘坐公交车（如Metro Bus）或机场班车前往市中心酒店。在附近简单午餐。"
+        },
+        {
+          "sortId": 4,
+          "startTime": "2:00 PM",
+          "endTime": "3:00 PM",
+          "title": "酒店入住与休整",
+          "type": "accommodation",
+          "place": "基督城市中心青旅/酒店",
+          "description": "入住预定的住宿，稍作休息。"
+        },
+        {
+          "sortId": 5,
+          "startTime": "3:00 PM",
+          "endTime": "5:30 PM",
+          "title": "基督城市区游览",
+          "type": "activity",
+          "events": [
+            {
+              "sortId": 5.1,
+              "title": "Take a photo and post it as a status update.",
+              "description": "",
+              "imageUrl": "www.baidu.com",
+              "type": "photo"
+            },
+            {
+              "sortId": 5.2,
+              "title": "Christchurch Adventure Park",
+              "description": "The longest high-altitude zip line in New Zealand/, mountain bike speed descent/, hiking + cable car descent/, with a panoramic view of the entire city and Littleton Harbour. This is extremely suitable for those who enjoy the outdoors and thrills.",
+              "imageUrl": "www.baidu.com",
+              "type": "activity"
+            }
+          ],
+          "place": "基督城植物园、坎特伯雷博物馆",
+          "description": "漫步植物园，参观免费开放的坎特伯雷博物馆，感受基督城风情。"
+        },
+        {
+          "sortId": 6,
+          "startTime": "6:00 PM",
+          "endTime": "7:30 PM",
+          "title": "晚餐",
+          "type": "meal",
+          "place": "Riverside Market",
+          "description": "在市场内选择多样的餐饮，体验当地生活。"
+        }
+      ]
+    }
+  ]
+}

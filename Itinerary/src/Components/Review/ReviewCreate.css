@@ -1,0 +1,155 @@
+.review-create__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 1450;
+}
+
+.review-create__modal {
+  width: min(660px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.review-create__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review-create__close {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+}
+
+.review-create__profile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.9rem 0 1rem;
+}
+
+.review-create__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  flex-shrink: 0;
+}
+
+.review-create__hint {
+  margin-bottom: 0;
+  color: var(--text-color);
+}
+
+.review-create__metrics {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.review-create__metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-create__star-editor {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.review-create__star-wrap {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.review-create__star-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+}
+
+.review-create__star-hit.half {
+  left: 0;
+  width: 50%;
+}
+
+.review-create__star-hit.full {
+  right: 0;
+  width: 50%;
+}
+
+.review-create__star {
+  position: relative;
+  display: inline-block;
+  color: #d2d2d2;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.review-create__star.full {
+  color: #f7b500;
+}
+
+.review-create__star.half {
+  color: #d2d2d2;
+}
+
+.review-create__star.half::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  overflow: hidden;
+  color: #f7b500;
+}
+
+.review-create__star-value {
+  margin-left: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--text-color);
+}
+
+.review-create__comment {
+  margin-top: 1rem;
+}
+
+.review-create__actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.review-create__btn {
+  border: 1px solid #ced6de;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+.review-create__btn.save {
+  border-color: transparent;
+  background: var(--secondary-color);
+  color: #fff;
+}

@@ -1,0 +1,30 @@
+{
+  "name": "group-project-200-ok",
+  "version": "1.0.0",
+  "description": "Welcome to the CS732 project. We look forward to seeing the amazing things you create this semester! This is your team's repository.",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd Backend-for-Itinerary && npm run dev",
+    "dev:frontend": "cd Itinerary && npm run serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UOA-CS732-S1-2026/group-project-200-ok.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/UOA-CS732-S1-2026/group-project-200-ok/issues"
+  },
+  "homepage": "https://github.com/UOA-CS732-S1-2026/group-project-200-ok#readme",
+  "dependencies": {
+    "mongoose": "^9.3.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

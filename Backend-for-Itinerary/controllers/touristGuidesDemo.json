@@ -1,0 +1,116 @@
+[
+  {
+    "id": "guide-1",
+    "name": "Chris Wang",
+    "region": "Auckland",
+    "tags": ["Photography", "Family", "Mandarin"],
+    "review": {
+      "overall": 4.8,
+      "attitude": 5,
+      "explanation": 4.5,
+      "control": 5,
+      "professionalism": 4.5
+    },
+    "reviewList": [
+      { "user": "Olivia", "score": 5, "comment": "Very patient and gave clear local tips." },
+      { "user": "Noah", "score": 4, "comment": "Great itinerary pacing and friendly attitude." },
+      { "user": "Harper", "score": 5, "comment": "Perfect for a family trip, super helpful." },
+      { "user": "James", "score": 4, "comment": "Good communication before and during the tour." }
+    ]
+  },
+  {
+    "id": "guide-2",
+    "name": "Mia Li",
+    "region": "Wellington",
+    "tags": ["History", "Hiking", "Mandarin"],
+    "review": {
+      "overall": 4.6,
+      "attitude": 4.5,
+      "explanation": 5,
+      "control": 4.5,
+      "professionalism": 4.5
+    },
+    "reviewList": [
+      { "user": "Liam", "score": 5, "comment": "Professional explanation of every stop." },
+      { "user": "Ava", "score": 4, "comment": "Good experience overall, very responsible guide." },
+      { "user": "Amelia", "score": 5, "comment": "Amazing storytelling and very punctual." },
+      { "user": "Henry", "score": 4, "comment": "Route planning was solid and flexible." }
+    ]
+  },
+  {
+    "id": "guide-3",
+    "name": "Emily Chen",
+    "region": "Christchurch",
+    "tags": ["English", "City Walk"],
+    "review": {
+      "overall": 4.7,
+      "attitude": 4.5,
+      "explanation": 4.5,
+      "control": 5,
+      "professionalism": 4.5
+    },
+    "reviewList": [
+      { "user": "Mason", "score": 5, "comment": "Excellent city stories and perfect timing." },
+      { "user": "Isla", "score": 4, "comment": "Nice communication and route control." },
+      { "user": "Charlotte", "score": 5, "comment": "Friendly and very knowledgeable about local culture." },
+      { "user": "Benjamin", "score": 4, "comment": "Great walk pace and clear guidance." }
+    ]
+  },
+  {
+    "id": "guide-4",
+    "name": "Nina Zhao",
+    "region": "Queenstown",
+    "tags": ["Road Trip", "Outdoor"],
+    "review": {
+      "overall": 4.9,
+      "attitude": 5,
+      "explanation": 4.5,
+      "control": 5,
+      "professionalism": 5
+    },
+    "reviewList": [
+      { "user": "Sophia", "score": 5, "comment": "Super reliable and very energetic guide." },
+      { "user": "Ethan", "score": 5, "comment": "Handled schedule changes smoothly." },
+      { "user": "Ella", "score": 5, "comment": "Great outdoor recommendations and safety focus." },
+      { "user": "Alexander", "score": 4, "comment": "Professional and easy to coordinate with." }
+    ]
+  },
+  {
+    "id": "guide-5",
+    "name": "Sunil Rao",
+    "region": "Nelson",
+    "tags": ["English", "Culture"],
+    "review": {
+      "overall": 4.5,
+      "attitude": 4.5,
+      "explanation": 4.5,
+      "control": 4.5,
+      "professionalism": 4.5
+    },
+    "reviewList": [
+      { "user": "Grace", "score": 4, "comment": "Good cultural explanations and recommendations." },
+      { "user": "Lucas", "score": 5, "comment": "Very professional and easy to work with." },
+      { "user": "Aria", "score": 4, "comment": "Helpful itinerary suggestions for first-time visitors." },
+      { "user": "Daniel", "score": 5, "comment": "Warm attitude and excellent time management." }
+    ]
+  },
+  {
+    "id": "guide-6",
+    "name": "Leo Liu",
+    "region": "Dunedin",
+    "tags": ["Ski", "Winter Route"],
+    "review": {
+      "overall": 4.8,
+      "attitude": 5,
+      "explanation": 4.5,
+      "control": 4.5,
+      "professionalism": 5
+    },
+    "reviewList": [
+      { "user": "Jack", "score": 5, "comment": "Excellent winter route planning and safety." },
+      { "user": "Mia", "score": 4, "comment": "Friendly and detail-oriented during the trip." },
+      { "user": "Sophie", "score": 5, "comment": "Very experienced for snow activities and logistics." },
+      { "user": "Logan", "score": 4, "comment": "Smooth trip flow and clear expectations." }
+    ]
+  }
+]

@@ -1,0 +1,160 @@
+.review-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  /* Above invitation overlay (10050) and sticky header (9999) */
+  z-index: 12000;
+}
+
+.review-modal {
+  width: min(560px, 100%);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  isolation: isolate;
+}
+
+.review-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review-modal__close {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+}
+
+.review-modal__profile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.review-modal__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  flex-shrink: 0;
+}
+
+.review-modal__overall {
+  color: var(--text-color);
+  margin-bottom: 0;
+}
+
+.review-modal__metrics {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.review-modal__metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-modal__stars {
+  color: #c7c7c7;
+  letter-spacing: 2px;
+}
+
+.review-modal__stars .filled {
+  color: #f7b500;
+}
+
+.review-modal__all-reviews {
+  margin-top: 1rem;
+  border-top: 1px solid #edf0f3;
+  padding-top: 0.8rem;
+}
+
+/* Cap list height so the modal does not grow without limit when there are many reviews */
+.review-modal__all-reviews-scroll {
+  max-height: min(280px, 42vh);
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 0.35rem;
+  padding-right: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.review-modal__all-reviews-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.review-modal__all-reviews-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.review-modal__item {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed #e7ebef;
+}
+
+.review-modal__item:last-child {
+  border-bottom: none;
+}
+
+.review-modal__item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.review-modal__item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.review-modal__item-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  flex-shrink: 0;
+}
+
+.review-modal__item-user {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-modal__item p {
+  margin: 0.3rem 0 0;
+  color: var(--text-color);
+  font-size: 0.92rem;
+}
+
+.review-modal__item-time {
+  display: block;
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  text-align: right;
+}
+
+.review-modal__empty {
+  margin: 0.4rem 0 0;
+  color: var(--text-color);
+}

@@ -1,0 +1,194 @@
+/* ===== Invitation Action Buttons ===== */
+.itinerary-message-card {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.itinerary-message-card__icon {
+  font-size: 1.1rem;
+}
+.itinerary-invitation-panel__actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.itinerary-invitation-panel__actions .primary__btn {
+  background: linear-gradient(135deg, #1d9bf0, #2563eb);
+  border: none;
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+  transition: all 0.22s ease;
+}
+
+.itinerary-invitation-panel__actions .primary__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+.itinerary-invitation-panel__actions .btn-outline-secondary {
+  background: #fff;
+  border: 1.5px solid #dbe4f0;
+  color: #64748b;
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  transition: all 0.22s ease;
+}
+
+.itinerary-invitation-panel__actions .btn-outline-secondary:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  transform: translateY(-2px);
+}
+
+.itinerary-invitation-panel__actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.itinerary-invitation-panel {
+  margin-top: 24px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+.itinerary-invitation-panel__eyebrow {
+  margin: 0 0 4px;
+  color: #1d9bf0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.itinerary-invitation-panel h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.itinerary-invitation-panel__status {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.itinerary-invitation-panel__status span {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.itinerary-invitation-panel__summary {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.itinerary-invitation-panel__summary p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+.itinerary-invitation-panel__guide-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+.itinerary-invitation-panel__guide-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  flex-shrink: 0;
+}
+
+.itinerary-invitation-panel__guide-main {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0;
+  row-gap: 4px;
+}
+
+.itinerary-invitation-panel__guide-label {
+  font-weight: 700;
+  color: #334155;
+}
+
+.itinerary-invitation-panel__guide-name {
+  font-weight: 600;
+  color: #0f172a;
+  margin-right: 0;
+}
+
+.itinerary-invitation-panel__guide-email {
+  margin-left: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.itinerary-invitation-panel__error {
+  margin: 14px 0 0;
+  color: #dc2626;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.itinerary-invitation-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.itinerary-invitation-panel__actions .primary__btn {
+  border: none !important;
+  border-radius: 999px !important;
+  background: #1d9bf0 !important;
+  color: #ffffff !important;
+  padding: 10px 18px !important;
+  font-weight: 700 !important;
+}
+
+.itinerary-invitation-panel__actions .primary__btn:disabled,
+.itinerary-invitation-panel__actions .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}

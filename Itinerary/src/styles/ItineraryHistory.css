@@ -1,0 +1,453 @@
+.itinerary-history-page {
+  padding: 48px 0 64px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.itinerary-history-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+}
+
+.itinerary-history-card h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+
+.itinerary-history-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 22px 24px;
+  margin-bottom: 28px;
+}
+
+.itinerary-history-toolbar .form-check {
+  margin: 0;
+}
+
+.itinerary-history-toolbar .form-check-label,
+.itinerary-history-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.itinerary-history-toolbar input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+
+/* One row: [Start label+input] [End label+input] [Search], vertically centered, grouped to the left */
+.itinerary-history-search {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px 14px;
+  margin-bottom: 28px;
+}
+
+.itinerary-history-date-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.itinerary-history-date-field label {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.itinerary-history-date-field .form-control,
+.itinerary-history-date-field input {
+  width: 100%;
+  min-width: 0;
+  max-width: 280px;
+  height: 56px;
+  border-radius: 999px !important;
+  border: 1px solid #dbe3ea !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  padding: 0 22px !important;
+  font-size: 1rem;
+  color: #475569;
+}
+
+.itinerary-history-date-field .form-control:focus,
+.itinerary-history-date-field input:focus {
+  border-color: #bfd3e6 !important;
+  box-shadow: none !important;
+}
+
+.itinerary-history-filter-error {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.itinerary-history-search__btn {
+  height: 40px !important;
+  min-width: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 14px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  border-radius: 999px !important;
+  flex-shrink: 0;
+}
+
+.itinerary-history-search__spinner {
+  margin-inline-end: 0.5rem;
+  flex-shrink: 0;
+}
+
+.itinerary-history-search .primary__btn {
+  height: 56px;
+  min-width: 120px;
+  border: none !important;
+  border-radius: 999px !important;
+  background: #f4a62a !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  padding: 0 28px !important;
+  box-shadow: none !important;
+}
+
+.itinerary-history-search .primary__btn:hover,
+.itinerary-history-search .primary__btn:focus,
+.itinerary-history-search .primary__btn:active {
+  background: #e59616 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+
+.itinerary-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.itinerary-history-empty {
+  margin: 0;
+  padding: 36px 24px;
+  text-align: center;
+  color: #94a3b8;
+  border: 2px dashed #cbd5e1;
+  border-radius: 20px;
+  background: #f8fafc;
+}
+
+
+.itinerary-history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 16px 20px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  min-width: 0;
+}
+
+.itinerary-history-item:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  border-color: #cbd5e1;
+}
+
+/* Title on its own full-width line */
+.itinerary-history-item__title {
+  margin: 0;
+  width: 100%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Second row: dates | details | actions */
+.itinerary-history-item__body {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 16px 20px;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.itinerary-history-item__dates {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.itinerary-history-item__detail {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itinerary-history-item__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0;
+  margin-left: auto;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .itinerary-history-item__body {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    overflow-x: visible;
+    gap: 10px;
+  }
+
+  .itinerary-history-item__dates,
+  .itinerary-history-item__detail {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
+/* Phones: vertical filter radios, full-width date row, stacked item actions */
+@media (max-width: 576px) {
+  .itinerary-history-page {
+    padding: 16px 0 40px;
+  }
+
+  .itinerary-history-card {
+    padding: 16px 14px;
+  }
+
+  .itinerary-history-card h2 {
+    font-size: 1.65rem;
+    margin-bottom: 10px;
+  }
+
+  .itinerary-history-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+  }
+
+  .itinerary-history-toolbar .form-check,
+  .itinerary-history-toolbar .form-check-inline {
+    display: block;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .itinerary-history-search {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 16px;
+    gap: 8px 10px;
+  }
+
+  .itinerary-history-date-field {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    /* Slightly narrower label column so the date field uses more of the row */
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+  }
+
+  .itinerary-history-date-field .form-control,
+  .itinerary-history-date-field input {
+    max-width: none;
+  }
+
+  .itinerary-history-item__actions {
+    margin-left: 0;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .itinerary-history-item__actions .itinerary-favorite-btn,
+  .itinerary-history-item__actions .itinerary-history-view-btn,
+  .itinerary-history-item__actions .itinerary-history-review-btn,
+  .itinerary-history-item__actions .itinerary-history-reviewed-btn {
+    order: 0;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .itinerary-history-item__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.itinerary-history-item__actions button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+.itinerary-favorite-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.itinerary-favorite-btn:hover {
+  background: #dbeafe;
+}
+
+.itinerary-favorite-btn.is-favorite {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+
+.itinerary-history-view-btn {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.itinerary-history-view-btn:hover {
+  background: #bae6fd;
+}
+
+
+.itinerary-history-review-btn {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.itinerary-history-review-btn:hover {
+  background: #d1fae5;
+}
+
+
+.itinerary-history-reviewed-btn,
+.itinerary-history-item__actions .btn-secondary,
+.itinerary-history-item__actions .btn-outline-secondary {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+
+.modal-content {
+  border: none !important;
+  border-radius: 24px !important;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+.modal-header {
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 20px 24px !important;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.modal-body {
+  padding: 24px !important;
+  background: #f8fafc;
+}
+
+.modal-footer {
+  border-top: 1px solid #e2e8f0 !important;
+  padding: 18px 24px !important;
+}
+
+.modal-footer .btn,
+.modal-footer button {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  box-shadow: none !important;
+}
+
+
+.primary__btm {
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  background: #1d9bf0 !important;
+}

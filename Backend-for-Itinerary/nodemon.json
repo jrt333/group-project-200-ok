@@ -1,0 +1,15 @@
+{
+  "watch": [
+    "index.js",
+    "controllers",
+    "models",
+    "route",
+    "utils",
+    "validation"
+  ],
+  "ext": "js,json",
+  "ignore": [
+    "itineraryAI/**",
+    "node_modules/**"
+  ]
+}

@@ -1,0 +1,26 @@
+/**
+ * Home planner Flatpickr only (Start / End). Imported from Home.jsx only —
+ * keeps layout isolated from Itinerary History flatpickr tweaks.
+ */
+
+.floating-planner .planner-chat__field--datetime .flatpickr-wrapper {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  position: relative;
+}
+
+.floating-planner .planner-chat__field--datetime .flatpickr-wrapper input.flatpickr-input,
+.floating-planner .planner-chat__field--datetime .flatpickr-wrapper .planner-chat__input {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .floating-planner .planner-chat__field--datetime .flatpickr-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+  }
+}

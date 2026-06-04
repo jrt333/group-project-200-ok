@@ -1,0 +1,378 @@
+.tour-guide-task-page {
+  background: #f8fafc;
+  padding: 40px 0 60px;
+  min-height: 100vh;
+}
+
+.tour-guide-task-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.tour-guide-task-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.tour-guide-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Same tone as “Loading…” — subtle hint when the list is empty */
+.tour-guide-task-empty-hint {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0;
+}
+
+.tour-guide-task-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.tour-guide-task-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.tour-guide-task-main > div {
+  flex: 1 1 150px;
+}
+
+/* Desktop: unwrap so Working Hours / Total Fee stay flex siblings of region rows */
+.tour-guide-task-stats-mobile {
+  display: contents;
+}
+
+.tour-guide-task-actions {
+  flex: 0 0 auto;
+}
+
+.tour-guide-task-message {
+  padding: 8px 12px;
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.tour-guide-task-message-text {
+  font-size: 0.93rem;
+  color: #475569;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.tour-guide-task-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+
+.tour-guide-task-tourist {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Match Header .user-avatar-small: circle, cover, white ring (ring visible on cards via shadow) */
+.tour-guide-task-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  flex-shrink: 0;
+}
+
+.tour-guide-task-label {
+  display: block;
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-bottom: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tour-guide-task-value {
+  display: block;
+  font-size: 0.96rem;
+  color: #0f172a;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* Numeric columns: center label + value under column header */
+.tour-guide-task-stat {
+  text-align: center;
+}
+
+.tour-guide-task-stat .tour-guide-task-label,
+.tour-guide-task-stat .tour-guide-task-value {
+  text-align: center;
+}
+
+.tour-guide-task-row > div:not(.tour-guide-task-actions) {
+  min-width: 0;
+}
+
+.tour-guide-task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tour-guide-btn {
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tour-guide-btn:hover {
+  background: #e2e8f0;
+}
+
+.tour-guide-btn.primary {
+  background: #1d9bf0;
+  color: #ffffff;
+}
+
+.tour-guide-btn.primary:hover {
+  background: #0c85d0;
+}
+
+/* Match Itinerary History "View Details" (ItineraryHistory.css) */
+.itinerary-history-view-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.itinerary-history-view-btn:hover {
+  background: #bae6fd;
+}
+
+.tour-guide-task-empty {
+  color: #94a3b8;
+  margin-bottom: 0;
+  text-align: center;
+  padding: 32px 20px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 18px;
+  background: #f8fafc;
+  font-weight: 500;
+}
+
+.tour-guide-task-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  z-index: 1400;
+}
+
+.tour-guide-task-modal {
+  width: min(820px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}
+
+.tour-guide-task-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.tour-guide-task-modal__header h4,
+.tour-guide-task-modal__header h5 {
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tour-guide-task-modal__header button {
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  color: #475569;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tour-guide-task-modal input,
+.tour-guide-task-modal select,
+.tour-guide-task-modal textarea {
+  border-radius: 14px !important;
+  border: 1px solid #dbe3ea !important;
+  box-shadow: none !important;
+}
+
+.tour-guide-task-modal input:focus,
+.tour-guide-task-modal select:focus,
+.tour-guide-task-modal textarea:focus {
+  border-color: #bfd3e6 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 768px) {
+  .tour-guide-task-page {
+    padding: 24px 0 40px;
+  }
+
+  .tour-guide-task-card {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .tour-guide-task-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .tour-guide-task-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .tour-guide-task-tourist {
+    align-items: flex-start;
+  }
+
+  .tour-guide-task-main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: start;
+  }
+
+  .tour-guide-task-main > .tour-guide-task-tourist {
+    grid-column: 1 / -1;
+  }
+
+  .tour-guide-task-main > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .tour-guide-task-main > div:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .tour-guide-task-main > div:nth-child(4) {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .tour-guide-task-main > .tour-guide-task-stats-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 10px;
+    grid-column: 2;
+    grid-row: 2 / 5;
+    min-width: 0;
+  }
+
+  .tour-guide-task-stats-mobile .tour-guide-task-stat,
+  .tour-guide-task-stats-mobile .tour-guide-task-stat .tour-guide-task-label,
+  .tour-guide-task-stats-mobile .tour-guide-task-stat .tour-guide-task-value {
+    text-align: right;
+  }
+
+  .tour-guide-task-main > .tour-guide-task-actions {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .tour-guide-task-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tour-guide-task-label {
+    font-size: 0.72rem;
+  }
+
+  .tour-guide-task-value {
+    font-size: 0.92rem;
+  }
+
+  .tour-guide-task-actions {
+    justify-content: stretch;
+    width: 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tour-guide-task-actions .tour-guide-btn,
+  .tour-guide-task-actions .itinerary-history-view-btn {
+    flex: 1 1 calc(50% - 4px);
+    width: auto;
+    min-width: 0;
+    text-align: center;
+    padding: 11px 14px;
+    font-size: 0.9rem;
+  }
+
+  .tour-guide-task-modal__overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .tour-guide-task-modal {
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 20px 20px 0 0;
+    padding: 18px;
+  }
+
+  .tour-guide-task-modal__header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

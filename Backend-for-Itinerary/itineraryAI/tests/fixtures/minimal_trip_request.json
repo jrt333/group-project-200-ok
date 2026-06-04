@@ -1,0 +1,12 @@
+{
+  "landingAirport": "Christchurch",
+  "landingTime": "2026-04-24T10:00:00",
+  "endTime": "2026-04-26T19:00:00",
+  "departureAirport": "Christchurch",
+  "departureTime": "2026-04-27T09:00:00",
+  "budget": 3000,
+  "activity": "Mountain Trip",
+  "travellers": 2,
+  "travelMode": "driving trip",
+  "remark": "Don't schedule things too closely together."
+}

@@ -1,0 +1,392 @@
+.landing-page {
+  background: #f6f9fc;
+  color: #1e2a3b;
+}
+
+.landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.landing-nav {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.trip-card-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.landing-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.landing-logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.landing-nav-links a,
+.landing-signin {
+  text-decoration: none;
+  color: #1e2a3b;
+  font-weight: 500;
+}
+
+.landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-primary-btn {
+  background: #1f3556 !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.landing-secondary-btn {
+  background: transparent !important;
+  color: #1f3556 !important;
+  border: 1px solid #1f3556 !important;
+  padding: 12px 24px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.landing-hero {
+  min-height: 92vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.landing-hero-overlay {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(240, 246, 252, 0.72) 0%,
+    rgba(240, 246, 252, 0.85) 100%
+  );
+}
+
+.landing-hero-content {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.landing-badge,
+.section-label {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(81, 144, 255, 0.12);
+  color: #2c62c9;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.landing-hero-content h1 {
+  font-size: 4rem;
+  line-height: 1.12;
+  font-weight: 800;
+  margin-bottom: 22px;
+  color: #20304a;
+}
+
+.landing-hero-content p {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  font-size: 1.2rem;
+  color: #55657d;
+  line-height: 1.8;
+}
+
+.landing-hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.landing-section {
+  padding: 100px 0;
+}
+
+.landing-section-soft {
+  background: #eef4fa;
+}
+
+.section-heading {
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #20304a;
+}
+
+.section-heading p {
+  color: #617086;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.demo-card,
+.feature-card,
+.step-card,
+.trip-card,
+.preview-input-card,
+.preview-result-card,
+.review-card,
+.faq-item,
+.landing-cta-box {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(31, 53, 86, 0.08);
+}
+
+.demo-card {
+  padding: 16px;
+}
+
+.demo-video {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+.feature-card {
+  padding: 28px;
+  height: 100%;
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #2c62c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.feature-card h4,
+.step-card h4,
+.trip-card h4,
+.preview-input-card h4,
+.preview-result-card h3,
+.faq-item h5 {
+  color: #20304a;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.feature-card p,
+.step-card p,
+.trip-card p,
+.review-card p,
+.faq-item p {
+  color: #617086;
+  line-height: 1.8;
+}
+
+.step-card {
+  padding: 30px;
+  height: 100%;
+}
+
+.step-number {
+  display: inline-block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #d7e4f8;
+  margin-bottom: 14px;
+}
+
+.trip-card {
+  overflow: hidden;
+  height: 100%;
+}
+
+.trip-card-image {
+  height: 220px;
+  background: linear-gradient(135deg, #cfe5ff 0%, #eaf4ff 100%);
+}
+
+.trip-card-body {
+  padding: 24px;
+}
+
+.trip-tag {
+  display: inline-block;
+  background: #edf6ff;
+  color: #2c62c9;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.trip-card h6 {
+  color: #7d8ca3;
+  margin-bottom: 12px;
+}
+
+.preview-input-card,
+.preview-result-card {
+  padding: 32px;
+}
+
+.preview-input-card ul {
+  padding-left: 20px;
+  margin-top: 16px;
+}
+
+.preview-input-card li {
+  margin-bottom: 12px;
+  color: #55657d;
+}
+
+.preview-days {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preview-day {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f7faff;
+}
+
+.preview-day strong {
+  min-width: 58px;
+  color: #2c62c9;
+}
+
+.preview-day span {
+  color: #55657d;
+}
+
+.review-card {
+  padding: 28px;
+  height: 100%;
+}
+
+.review-stars {
+  margin-bottom: 14px;
+  color: #f5b301;
+  letter-spacing: 2px;
+}
+
+.faq-list {
+  max-width: 900px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.faq-item {
+  padding: 24px 28px;
+}
+
+.landing-cta {
+  padding: 40px 0 100px;
+}
+
+.landing-cta-box {
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.landing-cta-box h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #20304a;
+}
+
+.landing-cta-box p {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  color: #617086;
+  line-height: 1.8;
+}
+
+@media only screen and (max-width: 992px) {
+  .landing-nav-links {
+    display: none;
+  }
+
+  .landing-hero-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .section-heading h2,
+  .landing-cta-box h2 {
+    font-size: 2rem;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .landing-nav {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .landing-nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .landing-hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .landing-hero-content p {
+    font-size: 1rem;
+  }
+
+  .landing-section {
+    padding: 70px 0;
+  }
+}

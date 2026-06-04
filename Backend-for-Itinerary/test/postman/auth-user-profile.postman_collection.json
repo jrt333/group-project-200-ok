@@ -1,0 +1,595 @@
+{
+  "info": {
+    "_postman_id": "auth-profile-collection-2026",
+    "name": "Auth & User Profile API",
+    "description": "Integration tests for tourist & guide registration, login, logout, and profile management. Run with: `npm run test:integration` or import into Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Tourist – 01 Register",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ts = Date.now();",
+              "const username = 'tourist_' + ts;",
+              "const email = username + '@test.com';",
+              "pm.environment.set('randomUsername', username);",
+              "pm.environment.set('randomEmail', email);",
+              "pm.environment.set('randomPassword', 'Password123');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test('returns registration success message', () => {",
+              "  pm.expect(body.message).to.include('registered successfully');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{randomUsername}}\",\n  \"email\": \"{{randomEmail}}\",\n  \"password\": \"{{randomPassword}}\",\n  \"role\": \"tourist\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 02 Login (saves token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('returns a JWT token', () => {",
+              "  pm.expect(body.token).to.be.a('string').and.to.have.lengthOf.at.least(10);",
+              "});",
+              "pm.test('returns correct role', () => {",
+              "  pm.expect(body.role).to.eql('tourist');",
+              "});",
+              "pm.test('returns correct email', () => {",
+              "  pm.expect(body.email).to.eql(pm.environment.get('randomEmail'));",
+              "});",
+              "pm.environment.set('authToken', body.token);",
+              "pm.environment.set('userId', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{randomEmail}}\",\n  \"password\": \"{{randomPassword}}\",\n  \"role\": \"tourist\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 03 Get profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('success flag is true', () => {",
+              "  pm.expect(body.success).to.be.true;",
+              "});",
+              "pm.test('data contains correct email and role', () => {",
+              "  pm.expect(body.data.email).to.eql(pm.environment.get('randomEmail'));",
+              "  pm.expect(body.data.role).to.eql('tourist');",
+              "});",
+              "pm.test('password field is absent', () => {",
+              "  pm.expect(body.data).to.not.have.property('password');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 04 Update profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('success flag is true', () => {",
+              "  pm.expect(body.success).to.be.true;",
+              "});",
+              "pm.test('bio is updated', () => {",
+              "  pm.expect(body.data.bio).to.eql('I love travelling in NZ');",
+              "});",
+              "pm.test('phone is updated', () => {",
+              "  pm.expect(body.data.phone).to.eql('0210000001');",
+              "});",
+              "pm.test('age is updated', () => {",
+              "  pm.expect(body.data.age).to.eql(25);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bio\": \"I love travelling in NZ\",\n  \"phone\": \"0210000001\",\n  \"age\": 25\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 05 Logout (no token → 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));",
+              "const body = pm.response.json();",
+              "pm.test('error mentions missing token', () => {",
+              "  pm.expect(body.message.toLowerCase()).to.include('token');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 06 Change password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('returns success message', () => {",
+              "  pm.expect(body.message).to.eql('Password changed');",
+              "});",
+              "pm.environment.set('randomPassword', 'NewPass123');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"Password123\",\n  \"newPassword\": \"NewPass123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/change-password",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "change-password"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 07 Login with new password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('returns a new JWT token', () => {",
+              "  pm.expect(body.token).to.be.a('string').and.to.have.lengthOf.at.least(10);",
+              "});",
+              "pm.environment.set('authToken', body.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{randomEmail}}\",\n  \"password\": \"{{randomPassword}}\",\n  \"role\": \"tourist\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Tourist – 08 Reject wrong password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));",
+              "const body = pm.response.json();",
+              "pm.test('error says password is incorrect', () => {",
+              "  pm.expect(body.message).to.include('Password is incorrect');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{randomEmail}}\",\n  \"password\": \"WrongPassword123\",\n  \"role\": \"tourist\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 01 Register",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ts = Date.now();",
+              "const username = 'guide_' + ts;",
+              "const email = username + '@test.com';",
+              "pm.environment.set('guideRandomUsername', username);",
+              "pm.environment.set('guideRandomEmail', email);",
+              "pm.environment.set('guideRandomPassword', 'Password123');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test('returns registration success message', () => {",
+              "  pm.expect(body.message).to.include('registered successfully');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{guideRandomUsername}}\",\n  \"email\": \"{{guideRandomEmail}}\",\n  \"password\": \"{{guideRandomPassword}}\",\n  \"role\": \"guide\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 02 Login (saves token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('returns a JWT token', () => {",
+              "  pm.expect(body.token).to.be.a('string').and.to.have.lengthOf.at.least(10);",
+              "});",
+              "pm.test('returns correct role', () => {",
+              "  pm.expect(body.role).to.eql('guide');",
+              "});",
+              "pm.test('returns correct email', () => {",
+              "  pm.expect(body.email).to.eql(pm.environment.get('guideRandomEmail'));",
+              "});",
+              "pm.environment.set('guideAuthToken', body.token);",
+              "pm.environment.set('guideUserId', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{guideRandomEmail}}\",\n  \"password\": \"{{guideRandomPassword}}\",\n  \"role\": \"guide\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 03 Get profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('success flag is true', () => {",
+              "  pm.expect(body.success).to.be.true;",
+              "});",
+              "pm.test('data contains correct email and role', () => {",
+              "  pm.expect(body.data.email).to.eql(pm.environment.get('guideRandomEmail'));",
+              "  pm.expect(body.data.role).to.eql('guide');",
+              "});",
+              "pm.test('password field is absent', () => {",
+              "  pm.expect(body.data).to.not.have.property('password');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{guideAuthToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 04 Get guide-profile (auto-created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('success flag is true', () => {",
+              "  pm.expect(body.success).to.be.true;",
+              "});",
+              "pm.test('guide profile is auto-created with defaults', () => {",
+              "  pm.expect(body.data.isAvailable).to.be.true;",
+              "  pm.expect(body.data.averageRating).to.eql(0);",
+              "  pm.expect(body.data.totalReviews).to.eql(0);",
+              "});",
+              "pm.test('userId matches guide id', () => {",
+              "  pm.expect(body.data.userId).to.eql(pm.environment.get('guideUserId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{guideAuthToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me/guide-profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me", "guide-profile"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 05 Update guide-profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('success flag is true', () => {",
+              "  pm.expect(body.success).to.be.true;",
+              "});",
+              "pm.test('bio is updated', () => {",
+              "  pm.expect(body.data.bio).to.eql('Expert mountain guide');",
+              "});",
+              "pm.test('region is updated', () => {",
+              "  pm.expect(body.data.region).to.eql('Queenstown');",
+              "});",
+              "pm.test('languages are updated', () => {",
+              "  pm.expect(body.data.languages).to.eql(['English', 'Chinese']);",
+              "});",
+              "pm.test('availability is updated', () => {",
+              "  pm.expect(body.data.isAvailable).to.be.false;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{guideAuthToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bio\": \"Expert mountain guide\",\n  \"region\": \"Queenstown\",\n  \"languages\": [\"English\", \"Chinese\"],\n  \"isAvailable\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me/guide-profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me", "guide-profile"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 06 Logout (no token → 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));",
+              "const body = pm.response.json();",
+              "pm.test('error mentions missing token', () => {",
+              "  pm.expect(body.message.toLowerCase()).to.include('token');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/me/guide-profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "me", "guide-profile"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 07 Change password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('returns success message', () => {",
+              "  pm.expect(body.message).to.eql('Password changed');",
+              "});",
+              "pm.environment.set('guideRandomPassword', 'NewPass123');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{guideAuthToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"Password123\",\n  \"newPassword\": \"NewPass123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/change-password",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "users", "change-password"]
+        }
+      }
+    },
+    {
+      "name": "Guide – 08 Login with new password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('returns a new JWT token', () => {",
+              "  pm.expect(body.token).to.be.a('string').and.to.have.lengthOf.at.least(10);",
+              "});",
+              "pm.environment.set('guideAuthToken', body.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{guideRandomEmail}}\",\n  \"password\": \"{{guideRandomPassword}}\",\n  \"role\": \"guide\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    }
+  ]
+}

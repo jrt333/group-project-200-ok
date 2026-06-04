@@ -1,0 +1,495 @@
+/* ===== Container ===== */
+.itinerary-result {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* ===== Header ===== */
+.ir-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.ir-header__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ir-header__task-id {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.ir-collapse-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ir-collapse-btn:hover {
+  background: #e2e8f0;
+}
+
+.ir-collapse-btn i {
+  font-size: 1.2rem;
+}
+
+/* ===== Summary bar ===== */
+.ir-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.ir-summary__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ir-summary__preference {
+  width: 100%;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.ir-summary__preference-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.ir-summary__preference-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #0f172a;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Basic trip info — gray pill chips */
+.ir-summary__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #334155;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.ir-summary__item i {
+  font-size: 1rem;
+  color: #64748b;
+}
+
+/* Guide fee — full-width orange card on its own row */
+.ir-summary__item--guide {
+  width: 100%;
+  box-sizing: border-box;
+  flex: none;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: #c2410c;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.ir-summary__item--guide i {
+  font-size: 1.05rem;
+  color: #ea580c;
+}
+
+/* ===== Loading ===== */
+.ir-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0;
+  gap: 16px;
+  color: #64748b;
+}
+
+.ir-loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: ir-spin 0.8s linear infinite;
+}
+
+@keyframes ir-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Timeline wrapper ===== */
+.ir-timeline-wrap {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ===== Day section ===== */
+.ir-day {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+}
+
+.ir-day__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ir-day__badge {
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.ir-day__date {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* ===== Timeline rail ===== */
+.ir-day__timeline {
+  position: relative;
+  padding-left: 36px;
+}
+
+.ir-day__timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+/* ===== Event card ===== */
+.ir-event {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ir-event:last-child {
+  margin-bottom: 0;
+}
+
+/* Dot on timeline rail */
+.ir-event__dot {
+  position: absolute;
+  left: -36px;
+  top: 2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #cbd5e1;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.ir-event__dot i {
+  font-size: 14px;
+}
+
+/* Body */
+.ir-event__body {
+  flex: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  transition: box-shadow 0.2s;
+}
+
+.ir-event__body:hover {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+}
+
+.ir-event__time {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.ir-event__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+
+.ir-event__desc {
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.ir-event__desc:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Event tags (preparation, route, place) ===== */
+.ir-event__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 4px 6px 4px 0;
+}
+
+.ir-event__tag i {
+  font-size: 0.95rem;
+}
+
+.ir-event__tag--prep {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.ir-event__tag--route {
+  background: #f0f9ff;
+  color: #0369a1;
+}
+
+.ir-event__tag--place {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+/* ===== Recommended dishes ===== */
+.ir-event__dishes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.ir-event__dishes > i {
+  color: #ea580c;
+  font-size: 1rem;
+}
+
+.ir-event__dish-badge {
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #fed7aa;
+}
+
+/* ===== Sub-events (nested inside activity) ===== */
+.ir-sub-events {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ir-sub-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.ir-sub-event > i {
+  color: #16a34a;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.ir-sub-event__title {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.9rem;
+}
+
+.ir-sub-event__desc {
+  font-size: 0.84rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+/* ===== Responsive ===== */
+@media only screen and (max-width: 768px) {
+  .itinerary-result {
+    padding: 20px;
+  }
+
+  .ir-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ir-summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ir-day {
+    padding: 16px;
+  }
+
+  .ir-day__timeline {
+    padding-left: 30px;
+  }
+
+  .ir-day__timeline::before {
+    left: 12px;
+  }
+
+  .ir-event__dot {
+    left: -30px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .ir-event__dot i {
+    font-size: 12px;
+  }
+}
+
+/* ── Planning progress steps ── */
+.ir-progress {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.ir-progress__title {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+.ir-progress__steps {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+}
+.ir-progress__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.ir-progress__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #e2e8f0;
+  z-index: 0;
+}
+.ir-progress__step.done:not(:last-child)::after {
+  background: #16a34a;
+}
+.ir-progress__dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  z-index: 1;
+  position: relative;
+  transition: border-color 0.3s, background 0.3s;
+}
+.ir-progress__step.done .ir-progress__dot {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #fff;
+}
+.ir-progress__step.active .ir-progress__dot {
+  border-color: #2563eb;
+  color: #2563eb;
+  animation: ir-pulse 1.2s infinite;
+}
+@keyframes ir-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+}
+.ir-progress__label {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+}
+.ir-progress__step.active .ir-progress__label {
+  color: #2563eb;
+  font-weight: 600;
+}
+.ir-progress__step.done .ir-progress__label {
+  color: #16a34a;
+}

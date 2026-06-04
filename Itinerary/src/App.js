@@ -1,0 +1,1 @@
+import "./App.css"; import { Routes, Route } from "react-router-dom"; import Layout from "./Components/Layout/Layout"; import LandingPage from "./Pages/LandingPage"; function App() { return ( <Routes> <Route path="/landing" element={<LandingPage />} /> <Route path="/*" element={<Layout />} /> </Routes> ); } export default App;

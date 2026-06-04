@@ -1,0 +1,13 @@
+.venv/
+.env
+output/
+# Local CLI defaults / run outputs (Express uses output/ + stdin + tmp; not these repo-root names)
+revise_input.json
+travel_plan_result.json
+travel_plan_result_rev.json
+user_trip_request.json
+logs/
+trip_planner.log
+__pycache__/
+*.pyc
+.Python

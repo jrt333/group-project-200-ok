@@ -1,0 +1,43 @@
+{
+  "name": "backend-for-itinerary",
+  "version": "1.0.0",
+  "description": "REST API for the Itinerary web app",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed": "node seed.js",
+    "setup-itinerary-ai": "node scripts/ensure-itinerary-ai-venv.mjs",
+    "test": "yarn test:unit && yarn test:api && yarn test:harness",
+    "test:unit": "node scripts/run-tests.mjs test/unit",
+    "test:api": "node scripts/run-tests.mjs test/api",
+    "test:harness": "node scripts/run-tests.mjs test/harness",
+    "test:integration": "node scripts/run-newman.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "jsonwebtoken": "^9.0.1",
+    "mongodb": "^5.7.0",
+    "mongoose": "^7.3.4",
+    "nodemailer": "^8.0.7",
+    "nodemon": "^3.0.1",
+    "vercel": "^31.0.4",
+    "xss": "^1.0.15",
+    "yup": "^1.7.1"
+  },
+  "engines": {
+    "node": ">=14.20.1"
+  },
+  "devDependencies": {
+    "newman": "^6.2.2"
+  }
+}
